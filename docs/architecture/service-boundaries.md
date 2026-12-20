@@ -5,7 +5,7 @@
 
 | Component | Owns | Must not become responsible for |
 |---|---|---|
-| Market Data Ingestor | Provider sessions, acquisition, source preservation, validation, normalisation, local buffering, delivery retries, collection health | User accounts, frontend concerns, trading decisions, broker order execution |
+| Market Data Ingestor | Provider sessions, acquisition, source preservation, validation, normalisation, permanent clean market history, delivery retries, collection health | User accounts, frontend concerns, trading decisions, broker order execution |
 | Trading Console | Presentation, navigation, user interaction, client-side view state | Authoritative business rules, direct database access, strategy execution |
 | Core API | Application identity, authorisation, accounts, configuration, application APIs, controlled ingestion interface | High-frequency strategy evaluation, model training, broker execution loops |
 | Trading Engine | Strategy runtime, risk checks, portfolio/order state, broker adapters, execution and reconciliation | Frontend presentation, general user-interface state, market-data provider acquisition |
@@ -21,7 +21,7 @@
 
 ## Ownership questions still open
 
-- Whether the Core API or a dedicated market-data persistence component owns canonical market-data writes.
+- Market-data ownership is assigned to the Ingestor. Other services consume its versioned interface; they do not write its private tables.
 - Whether the Trading Engine maintains a local market-data store/cache for low-latency consumption.
 - The authoritative owner and persistence location for broker order and position state.
 - Whether account records in the Core API map one-to-one to broker accounts or support multiple broker accounts.

@@ -1,12 +1,13 @@
 # Architecture Decision Records
 
-This directory records significant architectural decisions for the Market Data Ingestor.
+This directory records significant architectural decisions across Tiffex. Each ADR states its decision scope.
 
 ## Index
 
 | ADR | Status | Decision |
 | --- | --- | --- |
 | [0001](0001-use-questdb-for-market-data-storage.md) | Accepted | Use QuestDB for market data storage |
+| [0002](0002-monorepo-development-tooling.md) | Accepted | Monorepo development tooling |
 
 ## Convention
 

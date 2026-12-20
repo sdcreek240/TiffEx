@@ -1,0 +1,5 @@
+.tools/
+node_modules/
+**/build/
+**/vcpkg_installed/
+CMakeUserPresets.json

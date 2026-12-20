@@ -1,7 +1,7 @@
 # Communication Contracts
 
 **Version:** 0.1  
-**Status:** Initial principles; protocols deferred
+**Status:** Ingestor WebSocket direction confirmed; other protocols deferred
 
 ## Principles
 
@@ -16,11 +16,11 @@
 ## Initial communication direction
 
 - Trading Console to Core API: application API; protocol and client details to be confirmed.
-- Market Data Ingestor to platform: controlled ingestion interface with durable local buffering and acknowledgement.
+- Market Data Ingestor to consumers: versioned WebSocket interface for live events, historical batches and collection requests. Consumers acknowledge durably processed live events and resume from stored positions. Message schemas and checkpoint implementation remain to be finalised.
 - Trading Engine to market data: a dedicated consumption interface to be designed around latency, throughput, and recovery requirements.
 - Trading Engine to broker: broker-specific adapter boundary; MT5 integration approach deferred.
 - Core API to Trading Engine: explicit control/configuration interface, not a dependency for the engine's critical execution loop unless a particular operation requires it.
 
 ## Deferred
 
-REST, WebSocket, streaming protocol, message broker, schema registry, and transport encryption/configuration details will be selected after use cases and operational constraints are documented.
+Other service protocols, message broker and schema registry remain open. The Ingestor WebSocket message schemas, limits and error codes require implementation design. See the [Ingestor design](../services/market-data-ingestor.md).

@@ -26,3 +26,9 @@ Tiffex is being developed in stages. The initial focus is on establishing depend
 Architecture documentation, service designs, standards, and Architecture Decision Records (ADRs) live in [`docs/`](docs/).
 
 **Current documentation baseline:** v0.1 — initial architecture direction. Some technology and deployment choices remain deliberately open.
+
+## Development setup
+
+The repository uses pnpm for shared commands, vcpkg for C++ dependencies and CMake for builds. The first implementation is the Market Data Ingestor. Other services remain planned.
+
+See [Development Setup](docs/development-setup.md) for prerequisites and commands.

@@ -1,7 +1,7 @@
 # Data Architecture
 
 **Version:** 0.1  
-**Status:** Initial requirements and direction
+**Status:** Initial requirements and direction; Ingestor storage accepted
 
 ## 1. Market-data objective
 
@@ -43,9 +43,9 @@ Delivery must be designed for at-least-once retry behaviour with idempotent pers
 
 ## 5. Storage direction
 
-PostgreSQL is the proposed initial relational database direction. Final market-data storage design is deferred pending estimates for tick rates, instrument count, retention, query patterns, historical backfill, and recovery objectives.
+QuestDB is the accepted primary market-data store for the Market Data Ingestor. See [ADR-0001](../decisions/0001-use-questdb-for-market-data-storage.md). The Ingestor owns clean, deduplicated historical observations and serves them independently of the Core API. Preserve provider identity and flag ambiguous overlaps where source identity is insufficient.
 
-Evaluate time partitioning, indexes, compression/retention policies, and time-series extensions using representative workloads before committing to a design.
+Retain clean history subject to data rights and capacity. Measure storage growth, recovery and concurrent ingestion and reads on the target Pi. Database schemas, delivery checkpoint persistence and other services' storage choices remain to be designed.
 
 ## 6. Derived data
 
