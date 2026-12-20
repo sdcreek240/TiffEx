@@ -32,7 +32,7 @@ Logical modules may run in one process initially.
 | Area | V1.0 baseline | Qualification |
 | --- | --- | --- |
 | Market scope | Forex bid/ask quotes | Trades, candles and depth are distinct data types, not interchangeable with quotes |
-| Local storage | QuestDB for permanent market history | Accepted in [ADR-0001](docs/adr/0001-use-questdb-for-market-data-storage.md); delivery checkpoints require application design |
+| Local storage | QuestDB for permanent market history | Accepted in [ADR-0001](../decisions/0001-use-questdb-for-market-data-storage.md); delivery checkpoints require application design |
 | Delivery | WebSocket with versioned messages and explicit acknowledgements | Application-level replay and durable consumer checkpoints are required |
 | Delivery guarantee | At least once for committed, retained events | Consumers must deduplicate; upstream gaps remain possible |
 | Language | C++ preferred | Confirm compiler, provider SDKs, libraries and target hardware in a prototype |
@@ -66,7 +66,7 @@ Select one live provider and one historical source for the first integration. Th
 
 **QuestDB is the selected primary market data database.** The Ingestor owns the complete retained history of valid, deduplicated observations and serves it independently. Retain clean history indefinitely within available capacity and applicable data rights. Capacity exhaustion must trigger an explicit operational response. Acknowledgement by Tiffex does not permit deletion of clean history.
 
-[ADR-0001 — Use QuestDB for market data storage](docs/adr/0001-use-questdb-for-market-data-storage.md) records the decision, alternatives, tradeoffs and verification plan. The [ADR index](docs/adr/README.md) tracks architectural decisions.
+[ADR-0001 — Use QuestDB for market data storage](../decisions/0001-use-questdb-for-market-data-storage.md) records the decision, alternatives, tradeoffs and verification plan. The [ADR index](../decisions/README.md) tracks architectural decisions.
 
 Use time-range queries for historical retrieval. The Ingestor owns identity policy, collection jobs, stream offsets and consumer acknowledgements. QuestDB's WAL-table deduplication requires the designated timestamp in the key. Preserve legitimate repeated quotes using reliable source identity where available.
 

@@ -37,11 +37,11 @@ It must not depend on the frontend being online to manage its operational respon
 
 ## 3. Logical context
 
-External market-data providers supply market observations to the Market Data Ingestor. The Ingestor delivers accepted data through a controlled platform interface. The platform persists and exposes market data for authorised consumers.
+External market-data providers supply observations to the Market Data Ingestor. The Ingestor owns permanent clean market history in QuestDB and serves live and historical data through its WebSocket interface. Tiffex components and future statistical services can consume that interface.
 
 The Trading Console communicates with the Core API. The Trading Engine consumes market data through an explicitly designed interface and communicates with broker systems through broker-specific adapters.
 
-The exact physical deployment topology and data transport are deferred.
+The Ingestor targets Raspberry Pi 5 with 8 GB RAM and can run independently. Its WebSocket delivery direction is documented in the [Ingestor design](../services/market-data-ingestor.md). The wider deployment topology and other interfaces remain deferred.
 
 ## 4. Architectural principles
 
@@ -57,4 +57,4 @@ The exact physical deployment topology and data transport are deferred.
 
 ## 5. Scope boundaries
 
-The initial baseline covers architecture and data acquisition direction. It does not select a provider, broker, final database layout, message broker, deployment platform, or production availability topology.
+The current implementation focus is the Market Data Ingestor. Other components remain planned. QuestDB is accepted for Ingestor market history. Provider selection, database schema, broker integration, wider deployment topology and production availability remain open.

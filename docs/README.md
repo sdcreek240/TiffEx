@@ -9,6 +9,10 @@ This directory is the source of truth for Tiffex's documented architecture and e
 - `standards/` — shared engineering, naming, testing, and observability standards.
 - `decisions/` — Architecture Decision Records (ADRs).
 
+## Current delivery scope
+
+The current implementation focus is the Market Data Ingestor. Core API, Trading Console and Trading Engine remain planned components. Their documents describe intended responsibilities and open decisions. Implementation and technology choices for those components remain deferred unless explicitly accepted.
+
 ## Decision status
 
 - **Accepted**: agreed and part of the current architecture baseline.
@@ -25,3 +29,9 @@ Do not silently convert a proposed or deferred item into an accepted decision. R
 3. Prefer precise requirements over premature implementation detail.
 4. Date and version meaningful changes.
 5. Keep diagrams consistent with written service boundaries.
+
+See the [standards index](standards/README.md) and [ADR index](decisions/README.md).
+
+See [Development Setup](development-setup.md) for the monorepo commands.
+
+The formatting workflow checks tracked project text files on pull requests and pushes to main. C++ build automation remains deferred.
