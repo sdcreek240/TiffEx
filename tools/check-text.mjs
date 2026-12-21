@@ -15,7 +15,7 @@ const extensions = new Set([
 ]);
 const specialFiles = new Set([
   '.githooks/pre-commit', '.githooks/commit-msg', '.editorconfig',
-  '.gitattributes', '.gitignore', 'CMakeLists.txt'
+  '.gitattributes', '.gitignore', '.dockerignore', 'CMakeLists.txt'
 ]);
 const decoder = new TextDecoder('utf-8', { fatal: true });
 let failures = 0;
@@ -23,7 +23,7 @@ let failures = 0;
 for (const file of files) {
   if (file.startsWith('sources/')) continue;
   const extension = extname(file).toLowerCase();
-  if (!extensions.has(extension) && !specialFiles.has(file) && !file.endsWith('/CMakeLists.txt')) continue;
+  if (!extensions.has(extension) && !specialFiles.has(file) && !file.endsWith('/CMakeLists.txt') && !file.endsWith('/Dockerfile')) continue;
   const bytes = staged
     ? execFileSync('git', ['show', ':' + file], { maxBuffer: 64 * 1024 * 1024 })
     : readFileSync(file);

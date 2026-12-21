@@ -12,6 +12,9 @@
     "dev": "pnpm -r --parallel --if-present run dev",
     "build": "pnpm -r --if-present run build",
     "test": "pnpm -r --if-present run test",
-    "check:text": "node tools/check-text.mjs"
+    "check:text": "node tools/check-text.mjs",
+    "containers:up": "docker compose up --build",
+    "containers:down": "docker compose down",
+    "containers:logs": "docker compose logs -f"
   }
 }

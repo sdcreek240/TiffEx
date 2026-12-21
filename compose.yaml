@@ -1,0 +1,13 @@
+services:
+  market-data-ingestor:
+    build:
+      context: .
+      dockerfile: services/market-data-ingestor/Dockerfile
+
+  questdb:
+    image: questdb/questdb:10.3.0
+    volumes:
+      - questdb-data:/var/lib/questdb
+
+volumes:
+  questdb-data:

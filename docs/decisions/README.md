@@ -8,6 +8,7 @@ This directory records significant architectural decisions across Tiffex. Each A
 | --- | --- | --- |
 | [0001](0001-use-questdb-for-market-data-storage.md) | Accepted | Use QuestDB for market data storage |
 | [0002](0002-monorepo-development-tooling.md) | Accepted | Monorepo development tooling |
+| [0003](0003-containerised-development-and-deployment.md) | Accepted | Containerised development and deployment |
 
 ## Convention
 

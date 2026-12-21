@@ -9,3 +9,5 @@
 *.cmake text eol=lf
 CMakeLists.txt text eol=lf
 .githooks/* text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf

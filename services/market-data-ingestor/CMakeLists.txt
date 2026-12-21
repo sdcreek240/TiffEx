@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.21)
 project(tiffex_market_data_ingestor VERSION 0.1.0 LANGUAGES CXX)
 
+find_package(Threads REQUIRED)
+
 add_executable(market-data-ingestor src/main.cpp)
+target_link_libraries(market-data-ingestor PRIVATE Threads::Threads)
 target_compile_features(market-data-ingestor PRIVATE cxx_std_20)
 set_target_properties(market-data-ingestor PROPERTIES CXX_EXTENSIONS OFF)
 
