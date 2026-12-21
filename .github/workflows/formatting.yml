@@ -24,4 +24,4 @@ jobs:
         env:
           PHASE_SERVICE_TOKEN: ${{ secrets.PHASE_SERVICE_TOKEN }}
         run: |
-          phase run --env development -- printenv Test
+          phase run --env development -- sh -c 'echo "Test length: ${#Test}"'
