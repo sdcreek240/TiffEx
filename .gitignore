@@ -1,3 +1,4 @@
+.env
 .tools/
 node_modules/
 **/build/

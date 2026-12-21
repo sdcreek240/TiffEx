@@ -18,3 +18,5 @@ jobs:
           node-version: '22'
       - name: Check text formatting
         run: node tools/check-text.mjs
+      - name: Install Phase CLI
+        run: curl -fsSL https://pkg.phase.dev/install.sh | sudo bash
