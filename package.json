@@ -7,14 +7,10 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "prepare": "node tools/enable-hooks.mjs",
-    "setup": "node tools/setup.mjs",
-    "dev": "pnpm -r --parallel --if-present run dev",
-    "build": "pnpm -r --if-present run build",
-    "test": "pnpm -r --if-present run test",
-    "check:text": "node tools/check-text.mjs",
-    "containers:up": "docker compose up --build",
-    "containers:down": "docker compose down",
-    "containers:logs": "docker compose logs -f"
+    "dev": "docker compose up --build --watch",
+    "dev:clean": "docker compose down && docker compose up --build --watch --no-attach questdb",
+    "dev:stop": "docker compose down",
+    "logs:ingestor": "docker compose logs -f market-data-ingestor",
+    "logs:questdb": "docker compose logs -f questdb"
   }
 }
