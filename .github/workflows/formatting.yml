@@ -20,8 +20,3 @@ jobs:
         run: node tools/check-text.mjs
       - name: Install Phase CLI
         run: curl -fsSL https://pkg.phase.dev/install.sh | sudo bash
-      - name: Test Phase secret injection
-        env:
-          PHASE_SERVICE_TOKEN: ${{ secrets.PHASE_SERVICE_TOKEN }}
-        run: |
-          phase run --env development -- sh -c 'echo "Test length: ${#Test}"'
