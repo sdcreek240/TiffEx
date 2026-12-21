@@ -7,9 +7,14 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "docker compose up --build --watch",
+    "prepare": "node tools/enable-hooks.mjs",
+    "setup": "pnpm install --frozen-lockfile && docker compose build market-data-ingestor && docker compose pull questdb",
+    "dev": "docker compose up --build --watch --no-attach questdb",
     "dev:clean": "docker compose down && docker compose up --build --watch --no-attach questdb",
     "dev:stop": "docker compose down",
+    "build": "docker compose build market-data-ingestor",
+    "test": "docker compose run --rm --build ingestor-tests",
+    "check:text": "node tools/check-text.mjs",
     "logs:ingestor": "docker compose logs -f market-data-ingestor",
     "logs:questdb": "docker compose logs -f questdb"
   }

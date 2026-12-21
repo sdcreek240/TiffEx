@@ -1,10 +1,5 @@
 {
   "name": "@tiffex/market-data-ingestor",
   "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "build": "cmake --build --preset dev",
-    "test": "ctest --preset dev",
-    "dev": "cmake --build --preset dev --target run-ingestor"
-  }
+  "private": true
 }

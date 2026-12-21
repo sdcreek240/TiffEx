@@ -1,73 +1,67 @@
 # Running Tiffex with containers
 
-## Requirements
+## Start development
 
-Install Docker Engine or Docker Desktop with Docker Compose available. Check with:
-
-~~~sh
-docker version
-docker compose version
-~~~
-
-Run commands from the repository root. The first build needs internet access and downloads build dependencies. A host C++ compiler, CMake and vcpkg are not required for the container workflow. Node.js and pnpm are only needed for the optional pnpm commands.
-
-## Start and view logs
+From the repository root:
 
 ~~~sh
-docker compose up --build
+pnpm run dev
 ~~~
 
-Compose builds and tests the Ingestor image, pulls QuestDB if needed and starts both containers. Logs appear in the terminal. The Ingestor is currently a starter and does not collect ticks or write to QuestDB.
+The development command builds the Ingestor image, starts the Ingestor and QuestDB, and follows the Ingestor logs. Compose Watch rebuilds and restarts the Ingestor when configured files change. The first build downloads the toolchain and vcpkg inside the build image.
 
-Alternatively, with pnpm installed, run `pnpm run containers:up`.
-
-Press Ctrl+C to stop the attached session. Run `docker compose ps -a` to inspect the containers.
-
-## Start with an empty instance
-
-For a new clone, the first startup above creates a new QuestDB volume. To start an isolated instance alongside an existing one, choose a project name that has never been used:
+QuestDB logs remain available separately:
 
 ~~~sh
-docker compose -p tiffex-fresh up --build
+pnpm run logs:questdb
+pnpm run logs:ingestor
 ~~~
 
-A previously used project name reuses its volume. This command leaves existing data intact. Use the same `-p tiffex-fresh` option for subsequent commands targeting that instance.
+The equivalent direct commands are `docker compose logs -f questdb` and `docker compose logs -f market-data-ingestor`.
+
+## Build and test
+
+~~~sh
+pnpm run build
+pnpm run test
+~~~
+
+The build uses the Ingestor Dockerfile. The test command runs CTest in the Compose test service using the Dockerfile's build stage. The test service belongs to the `test` profile and does not start during normal development.
 
 ## Stop and restart
 
-~~~sh
-docker compose down
-docker compose up --build
-~~~
-
-Down removes the project containers and network and preserves the named QuestDB volume. Restarting with the same project name uses that data. The pnpm equivalent for stopping is `pnpm run containers:down`.
-
-To follow logs from another terminal:
+Press Ctrl+C to stop the attached development session. To remove the project containers and network:
 
 ~~~sh
-docker compose logs -f
+pnpm run dev:stop
 ~~~
 
-The pnpm equivalent is `pnpm run containers:logs`.
+For a clean container restart:
 
-## What runs
+~~~sh
+pnpm run dev:clean
+~~~
 
-- `compose.yaml` defines the Ingestor and QuestDB containers and the persistent volume.
-- The Ingestor Dockerfile builds and tests the C++ executable using the vcpkg baseline in its manifest, then copies it to the runtime image.
-- QuestDB stores its files in the named volume at `/var/lib/questdb`.
-- The starter prints a message every 30 seconds and handles normal stop signals. It has no provider, database connection or WebSocket endpoint yet.
+These commands preserve the named QuestDB volume. The next startup reuses it. A clean restart can reuse Docker build cache.
 
-The initial stack publishes no host ports. Add the required interfaces when the application contracts are ready. Containers in this Compose project can address QuestDB by the service name `questdb`.
+## Components
+
+- `compose.yaml` defines the services, watch paths and QuestDB volume.
+- The Ingestor Dockerfile builds and tests the C++ executable using CMake and the vcpkg baseline from the service manifest.
+- The runtime image contains the executable and its runtime dependencies.
+- QuestDB stores its files at `/var/lib/questdb` in the named volume.
+
+The Ingestor is currently a starter process. Provider collection, database integration and WebSocket streaming remain to be implemented. The initial stack publishes no host ports.
 
 ## Raspberry Pi 5
 
-Use a 64-bit OS and Docker with Compose. QuestDB 10.3.0 publishes an ARM64 image. Build the Ingestor on the Pi to produce a native image. The first build can be slow and needs free disk space. Verify the build, startup and resource usage on the Pi before collecting data.
+Use a 64-bit operating system and Docker Compose. Build on the Pi to produce a native image. Verify startup, build time and resource use on the device before collecting data.
 
-A named volume uses Docker's storage location by default. Before collecting data on an external SSD, plan its mount and persistent storage location, then verify backup and restore. Moving an existing database requires a separate migration.
+Docker stores named volumes in its configured storage location. Plan external SSD storage and test backup and restore before collecting valuable data. Moving an existing database requires a separate migration.
 
 ## Troubleshooting
 
-- If Docker cannot connect, check that the Docker engine is running.
-- If the build fails, read the first failing build step. Check internet access, free disk space and the reported error.
-- If a container exits, run `docker compose ps -a` and `docker compose logs`.
-- If the C++ project gains headers, source directories or shared libraries, update the Dockerfile copies and runtime dependencies as needed.
+- Check status with `docker compose ps -a`.
+- Inspect an individual service with `docker compose logs --tail 100 questdb` or replace `questdb` with `market-data-ingestor`.
+- If Watch does not rebuild, check the configured paths in `compose.yaml` and confirm the source is included in the Docker build context.
+- If a build fails, read the first failing build step and check available disk space and network access.

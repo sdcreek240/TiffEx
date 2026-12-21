@@ -1,27 +1,40 @@
 services:
+  questdb:
+    image: questdb/questdb:10.3.0
+    volumes:
+      - questdb-data:/var/lib/questdb
+
   market-data-ingestor:
     build:
       context: .
       dockerfile: services/market-data-ingestor/Dockerfile
 
     develop:
-          watch:
-            - action: rebuild
-              path: ./services/market-data-ingestor/src
+      watch:
+        - action: rebuild
+          path: ./services/market-data-ingestor/src
 
-            - action: rebuild
-              path: ./services/market-data-ingestor/CMakeLists.txt
+        - action: rebuild
+          path: ./services/market-data-ingestor/CMakeLists.txt
 
-            - action: rebuild
-              path: ./services/market-data-ingestor/vcpkg.json
+        - action: rebuild
+          path: ./services/market-data-ingestor/vcpkg.json
 
-            - action: rebuild
-              path: ./services/market-data-ingestor/Dockerfile
+        - action: rebuild
+          path: ./services/market-data-ingestor/Dockerfile
 
-  questdb:
-    image: questdb/questdb:10.3.0
-    volumes:
-      - questdb-data:/var/lib/questdb
+  ingestor-tests:
+    profiles:
+      - test
+    build:
+      context: .
+      dockerfile: services/market-data-ingestor/Dockerfile
+      target: build
+    command:
+      - ctest
+      - --test-dir
+      - /build
+      - --output-on-failure
 
 volumes:
   questdb-data:

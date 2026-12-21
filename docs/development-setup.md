@@ -2,39 +2,58 @@
 
 ## Prerequisites
 
-Install Git, Node.js 22.13 or newer, pnpm 11.20.0, CMake 3.21 or newer and a working C++20 compiler. On Windows use a Visual Studio C++ build environment. On Linux install a compiler and the usual vcpkg bootstrap prerequisites, including curl, zip, unzip and tar. On macOS install the command-line developer tools and required vcpkg prerequisites.
+Install Git, Node.js 22.13 or newer, pnpm 11.20.0, Docker Engine or Docker Desktop, and Docker Compose with Watch support. Check Docker with:
 
-See the [vcpkg prerequisites](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started) for your operating system. Network access is needed for the first vcpkg download and dependency builds. System tools are installed separately.
+~~~sh
+docker version
+docker compose version
+~~~
 
-To install the pinned pnpm version with npm, run npm install --global pnpm@11.20.0 after installing Node.js.
+CMake, a C++ compiler and vcpkg are installed in the Ingestor build image. They are not required on the host for the container workflow.
 
 ## First run
 
-From the repository root
+From the repository root:
 
-    pnpm run setup
+~~~sh
+pnpm run setup
+~~~
 
-Setup installs the pnpm workspace dependencies and activates local formatting and commit-message hooks outside CI. It downloads the pinned vcpkg revision into .tools/vcpkg with full Git history, bootstraps it, then configures, builds and tests the Ingestor. The first download can be large. Setup can be rerun. It stops if an existing vcpkg checkout has a different revision or is shallow.
+Setup installs the pnpm workspace, activates local Git hooks outside CI and builds the Ingestor image. It also pulls the QuestDB image. The first build needs internet access and may take several minutes.
 
-Use pnpm run setup because pnpm setup is a built-in pnpm command.
+Use `pnpm run setup` because `pnpm setup` is a pnpm command.
 
-## Daily commands
+## Daily development
 
-    pnpm run dev
-    pnpm run build
-    pnpm run test
-    pnpm run check:text
+~~~sh
+pnpm run dev
+~~~
 
-The starter executable prints its version and exits. Provider connections, QuestDB integration and live collection are not implemented yet. The smoke test checks the executable starts.
+Compose starts the Ingestor and QuestDB, follows the Ingestor logs and watches the configured source paths. Changes trigger an image rebuild and Ingestor restart. QuestDB keeps its named volume.
 
-To work only on the Ingestor
+The starter does not yet collect ticks, write to QuestDB or serve WebSocket data.
 
-    pnpm --filter @tiffex/market-data-ingestor run dev
+~~~sh
+pnpm run build
+pnpm run test
+pnpm run check:text
+~~~
+
+Build and test run through Docker. The text check runs locally with Node.js and Git. See [Running Tiffex with containers](containers.md) for logs, cleanup and troubleshooting.
+
+## Repository checks
+
+Local hooks check staged text and commit messages after hook activation. The formatting workflow checks tracked project text on pull requests and pushes to `main`. Container build automation in CI remains a future step.
+
+When adding the hook files on Windows, record their executable bits after staging them:
+
+~~~sh
+git update-index --chmod=+x .githooks/pre-commit .githooks/commit-msg
+~~~
 
 ## Troubleshooting
 
-If CMake cannot find a compiler, install the platform toolchain and use its development shell. If vcpkg bootstrap fails, check the output and platform prerequisites. If a different hooks path is already configured, review it before changing it.
-
-The setup does not install operating-system packages or deploy the service to the Pi. Run setup on each target to verify compatibility. A lightweight GitHub Actions workflow checks formatting on pull requests and pushes to main. Automated C++ builds and tests in CI remain a future step.
-
-When adding the hook files to Git on Windows, record their executable bits with git update-index --chmod=+x .githooks/pre-commit .githooks/commit-msg after staging them.
+- If Docker cannot connect, start the Docker engine.
+- If a build fails, inspect the first failing build step and check internet access and free disk space.
+- If hook activation reports an existing hooks path, review the local Git configuration before changing it.
+- If an old `.tools/vcpkg` directory remains from native setup, check whether Git tracks it before moving it aside. Container builds use their own vcpkg copy.
