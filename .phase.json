@@ -1,0 +1,8 @@
+{
+  "version": "2",
+  "phaseApp": "TiffEx",
+  "appId": "bc9582bd-8d5c-4559-bb62-594baea722f4",
+  "defaultEnv": "Development",
+  "envId": "6fa62a93-6dff-40df-9216-3cc2fe507e15",
+  "monorepoSupport": true
+}
